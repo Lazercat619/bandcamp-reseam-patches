@@ -8,3 +8,16 @@
 *.key
 *.jks
 *.keystore
+
+# Claude Code files and working notes, local only
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+/NOTES.md
+/bug-report-*.md
+
+# Local tooling, reference material and test images
+/env.sh
+/tools/
+/reference/
+/*.jpg
