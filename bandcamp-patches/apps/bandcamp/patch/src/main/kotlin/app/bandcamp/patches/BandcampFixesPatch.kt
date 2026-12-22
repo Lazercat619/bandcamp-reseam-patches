@@ -12,6 +12,7 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
     execute {
         enlargeDefaultCrop()
         showImageUploadError()
+        enlargeSmallCovers()
         keepInboxPosition()
         keepArtistMessagesPosition()
         lightenPlaylistEditing()

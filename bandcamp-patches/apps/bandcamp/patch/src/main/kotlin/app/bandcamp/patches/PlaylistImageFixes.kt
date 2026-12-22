@@ -1,9 +1,11 @@
 package app.bandcamp.patches
 
+import app.bandcamp.fixes.bindings.PlaylistCover
 import app.bandcamp.fixes.bindings.UploadError
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.Type
 import app.reseam.patch.after
+import app.reseam.patch.before
 import app.reseam.patch.field
 import app.reseam.patch.klass
 import app.reseam.patch.method
@@ -25,6 +27,17 @@ private val onImageUploadFailed = method("onImageUploadFailed") {
     strings("Playlist image upload failed:")
     params("java.lang.Throwable")
     returns(Type.Void)
+}
+
+// The playlist picker's upload step (y7.m.i), the only method that takes the cropped image's Uri and uploads it.
+private val uploadPlaylistImage = method("uploadPlaylistImage") {
+    params("android.net.Uri")
+    returns(Type.Void)
+    calls {
+        owner("Loa/b;")
+        name("j")
+        params("Ljava/lang/Object;", "Loa/b\$l;")
+    }
 }
 
 internal fun PatchRuntime.enlargeDefaultCrop() {
@@ -50,4 +63,16 @@ internal fun PatchRuntime.showImageUploadError() {
             }
         }.single()
         .redirectTo(UploadError.errorCode)
+}
+
+internal fun PatchRuntime.enlargeSmallCovers() {
+    uploadPlaylistImage
+        .points("uploadCover") {
+            invokeVirtual {
+                owner("Loa/b;")
+                name("j")
+            }
+        }.single()
+        .captureArgumentAs("cover", 1)
+        .before { capture("cover").assign(call(PlaylistCover.enlarge, capture("cover"))) }
 }
