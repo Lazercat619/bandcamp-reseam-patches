@@ -1,0 +1,10 @@
+# Never commit the app, patched or not
+*.apk
+/out/
+
+# Signing keys
+*.pk8
+*.der
+*.key
+*.jks
+*.keystore

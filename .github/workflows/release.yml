@@ -1,0 +1,99 @@
+name: release
+
+# A v* tag builds, signs and publishes a release. A manual run only builds and signs, to test the setup.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # Update both together with the plugin version in bandcamp-patches/settings.gradle.kts.
+  RESEAM_VERSION: 1.6.2
+  RESEAM_SHA256: e6ae43044d3f2796b6fb883629168fc951bf371d93b26ce4c700a66068406f2c
+  # The key users trust. Releases signed with any other key are refused.
+  BUNDLE_PUBLIC_KEY: b34f54c8b030d25fcc4eb39944e6540f106b8e3d826a3244a976f44ed179b958
+  BUNDLE: bandcamp-patches/build/reseam/bandcamp-patches.reseam
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RESEAM_BIN: ${{ github.workspace }}/engine/reseam
+    steps:
+      # Full history, so the release notes can list the commits since the previous tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+
+      - name: Install the Reseam CLI
+        run: |
+          plugin=$(sed -n 's/.*id("app.reseam.workspace") version "\(.*\)".*/\1/p' bandcamp-patches/settings.gradle.kts)
+          if [ "$plugin" != "$RESEAM_VERSION" ]; then
+            echo "::error::settings.gradle.kts uses Reseam $plugin, this workflow $RESEAM_VERSION"
+            exit 1
+          fi
+          mkdir -p engine
+          curl -fsSL -o engine/reseam "https://cdn.reseam.app/engine/v$RESEAM_VERSION/reseam-linux-x64"
+          echo "$RESEAM_SHA256  engine/reseam" | sha256sum --check
+          chmod +x engine/reseam
+
+      - name: Build and sign the bundle
+        env:
+          BUNDLE_SIGNING_KEY_B64: ${{ secrets.BUNDLE_SIGNING_KEY_B64 }}
+          RESEAM_BUNDLE_KEY: ${{ runner.temp }}/bundle-signing.key
+        run: |
+          if [ -z "$BUNDLE_SIGNING_KEY_B64" ]; then
+            echo "::error::Add the repository secret BUNDLE_SIGNING_KEY_B64 first, see README.md"
+            exit 1
+          fi
+          trap 'rm -f "$RESEAM_BUNDLE_KEY"' EXIT
+          (umask 077; printf '%s' "$BUNDLE_SIGNING_KEY_B64" | base64 -d > "$RESEAM_BUNDLE_KEY")
+          unset BUNDLE_SIGNING_KEY_B64
+          version=()
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version=("-PreleaseTag=$GITHUB_REF_NAME"); fi
+          cd bandcamp-patches
+          ./gradlew bundle "${version[@]}" --no-daemon
+
+      - name: Check the signing key
+        run: |
+          engine/reseam bundle list --json "$BUNDLE" > "$RUNNER_TEMP/patch-list.json"
+          signer=$(jq -r '.bundles[0].public_key' "$RUNNER_TEMP/patch-list.json")
+          if [ "$signer" != "$BUNDLE_PUBLIC_KEY" ]; then
+            echo "::error::The bundle is signed with $signer, not with the published key"
+            exit 1
+          fi
+          jq -r '.patches[].name' "$RUNNER_TEMP/patch-list.json"
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env:
+          RELEASE_TOKEN: ${{ github.token }}
+        run: engine/reseam release patches "$BUNDLE" --tag "$GITHUB_REF_NAME"
+
+      - name: Update the patch list in the README
+        if: github.ref_type == 'tag'
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git checkout "$BRANCH"
+          node .github/scripts/patch-list.mjs "$RUNNER_TEMP/patch-list.json" README.md
+          git diff --quiet README.md && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "docs: update the patch list for $GITHUB_REF_NAME" README.md
+          git push origin "$BRANCH"
