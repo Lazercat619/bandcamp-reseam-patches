@@ -38,7 +38,7 @@ Tested on one phone, a Pixel 3 with Android 12.
 
 | Patch | What it does |
 |---|---|
-| Bandcamp fixes | Bigger default playlist image crop, real upload errors, message lists that keep their place, smoother playlist reordering, hidden albums left out of the collection, no false empty collection after logging in, faster loading of playlists, the collection, wishlist and downloads, and dark mode that follows the phone. |
+| Bandcamp fixes | Dark mode support, fix playlist thumbnail upload errors, faster loading of collection, wishlist and downloads, faster playlist editor performance, community message lists remember their scroll position. |
 
 <!-- patches:end -->
 
