@@ -22,6 +22,12 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         lookUpCollectionItemsByKey()
         lookUpSingleTracks()
         preloadCollection()
+        stopFalseFollowBroadcasts()
+        stopFalseArtistBroadcasts()
+        readFollowStatesFromFollowers()
+        skipForeignToolbar()
+        keepProfileBackArrow()
+        keepMainScreen()
         addDarkMode()
     }
 }
