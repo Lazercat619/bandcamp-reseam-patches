@@ -40,5 +40,6 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         keepMainScreen()
         addDarkMode()
         darkenPlaylistStatusIcons()
+        saveNotificationSettings()
     }
 }
