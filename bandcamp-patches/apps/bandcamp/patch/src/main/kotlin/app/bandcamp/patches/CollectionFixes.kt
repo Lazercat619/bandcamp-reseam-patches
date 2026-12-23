@@ -2,6 +2,7 @@ package app.bandcamp.patches
 
 import app.bandcamp.fixes.bindings.CollectionMap
 import app.bandcamp.fixes.bindings.DownloadsCount
+import app.bandcamp.fixes.bindings.DownloadsList
 import app.bandcamp.fixes.bindings.Preload
 import app.bandcamp.fixes.bindings.TrackLookup
 import app.reseam.patch.PatchRuntime
@@ -9,6 +10,7 @@ import app.reseam.patch.Type
 import app.reseam.patch.after
 import app.reseam.patch.before
 import app.reseam.patch.field
+import app.reseam.patch.fieldOfType
 import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.points
@@ -78,6 +80,23 @@ private val appCreate = method("appCreate") {
     params()
     returns(Type.Void)
 }
+
+private val downloadsScreen = klass("o6.e1")
+
+private val showDownloads = method("showDownloads") {
+    inClass(downloadsScreen)
+    name("m4")
+    params()
+    returns(Type.Void)
+    calls {
+        owner(MODEL_CONTROLLER)
+        name("q1")
+    }
+}
+
+private val downloadsViews = downloadsScreen.fieldOfType("s6.e")
+
+private val downloadsList = klass("s6.e").fieldOfType("androidx.recyclerview.widget.RecyclerView")
 
 /**
  * A count taken before the first sync has stored anything is cached as 0, which shows the "no music" screen until
@@ -157,4 +176,12 @@ internal fun PatchRuntime.preloadCollection() {
  */
 internal fun PatchRuntime.allowReadsDuringSync() {
     fetchCollectionEntries.after { returnValue(call(CollectionMap.threadSafe, result)) }
+}
+
+/**
+ * The Downloads tab replaces its list's adapter every time it is shown, which removes every row. The layout that
+ * draws them again can be lost, leaving the tab blank until a restart.
+ */
+internal fun PatchRuntime.redrawBlankDownloads() {
+    showDownloads.after { call(DownloadsList.redrawIfBlank, thisObject.field(downloadsViews).field(downloadsList)) }
 }

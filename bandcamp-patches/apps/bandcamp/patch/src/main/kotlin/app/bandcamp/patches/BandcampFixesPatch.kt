@@ -31,6 +31,7 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         lookUpSingleTracks()
         preloadCollection()
         allowReadsDuringSync()
+        redrawBlankDownloads()
         stopFalseFollowBroadcasts()
         stopFalseArtistBroadcasts()
         readFollowStatesFromFollowers()
