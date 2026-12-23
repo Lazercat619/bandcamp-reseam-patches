@@ -46,7 +46,7 @@ Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The settings 
 
 | Patch | What it does |
 |---|---|
-| Bandcamp fixes | Dark mode support, fix playlist thumbnail upload errors, faster loading of collection, wishlist and downloads, faster playlist editor performance, community message lists remember their scroll position. |
+| Bandcamp fixes | Dark mode support, fix playlist thumbnail upload errors, faster loading of collection, wishlist and downloads, faster playlist editor performance, community message lists remember their scroll position, fewer errors when browsing other fans' profiles. |
 
 <!-- patches:end -->
 
