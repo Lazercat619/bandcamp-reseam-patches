@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_collection">Collection</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="dark_mode_summary">Bandcamp app uses your phone\'s dark theme</string>
+    <string name="hide_hidden_items">Don\'t show hidden items</string>
+    <string name="hide_hidden_items_summary">Don\'t show hidden tracks or albums in your collection screen</string>
+    <string name="page_title">Patch settings</string>
+    <string name="restart_title">Restart to apply changes?</string>
+    <string name="restart_later">Later</string>
+    <string name="restart">Restart</string>
+</resources>

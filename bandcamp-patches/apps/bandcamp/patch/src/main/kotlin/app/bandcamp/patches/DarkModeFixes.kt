@@ -1,10 +1,14 @@
 package app.bandcamp.patches
 
+import app.bandcamp.settings.BandcampSettings
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.Type
 import app.reseam.patch.after
+import app.reseam.patch.before
+import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.points
+import app.reseam.patch.settings.whenEnabled
 
 // v29 is where forceDarkAllowed starts; older versions stay light, so they must not get the night resources.
 private const val NIGHT = "night-v29"
@@ -12,6 +16,16 @@ private const val NIGHT = "night-v29"
 private const val TAB_LAYOUT = "Lcom/google/android/material/tabs/TabLayout;"
 
 private val DARK_ICON_COLORS = listOf("#ff000000", "#ff222222", "#ff333333")
+
+// AppCompatDelegate.getDefaultNightMode, which the app never sets itself.
+private val defaultNightMode = method("defaultNightMode") {
+    inClass(klass("j.e"))
+    name("m")
+    params()
+    returns(Type.Int)
+}
+
+private const val MODE_NIGHT_NO = 1
 
 // Feed tab underline, b7.i.M: orange when there is something new, otherwise shared_black.
 private val setFeedTabIndicator = method("setFeedTabIndicator") {
@@ -36,6 +50,17 @@ internal fun PatchRuntime.addDarkMode() {
     fixCastIcons()
     lightenDarkIcons()
     recolorTabUnderlines()
+    followSystemOnlyWhenEnabled()
+}
+
+/**
+ * With the setting off, AppCompat is told the app is never in night mode. It then gives each activity a non-night
+ * configuration, which stops Android's automatic dark mode and our night resources alike.
+ */
+private fun PatchRuntime.followSystemOnlyWhenEnabled() {
+    defaultNightMode.before {
+        whenEnabled(BandcampSettings.darkMode) {} otherwise { returnValue(int(MODE_NIGHT_NO)) }
+    }
 }
 
 /**

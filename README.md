@@ -23,12 +23,20 @@ Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, not 
 **Messages and collection**
 
 - Message lists keep their place when you go back, instead of jumping to the top. They no longer refresh when you return to them: pull down to refresh.
-- Albums you have hidden are left out of your collection. You can still find them with search.
+- Albums you have hidden are left out of your collection. You can still find them with search, or turn this off in the settings.
+- The collection can no longer crash from being read while it syncs, which was likeliest with a very large one.
 - "You haven't bought any music" no longer appears by mistake after logging in.
+
+**Profiles and navigation**
+
+- Fan profiles no longer send a flood of repeated requests.
+- The back arrow, links in the app and the Search tab work reliably.
 
 **Dark mode** that follows your phone's dark theme. Needs Android 10 or newer.
 
-Tested on one phone, a Pixel 3 with Android 12.
+**Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode and hidden items. Both are on by default.
+
+Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The settings page and the sync crash fix have only been tried on the Pixel 7.
 
 ## Patches
 

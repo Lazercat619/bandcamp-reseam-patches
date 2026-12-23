@@ -1,12 +1,14 @@
 package app.bandcamp.patches
 
 import app.bandcamp.fixes.bindings.HiddenAlbums
+import app.bandcamp.settings.BandcampSettings
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.Type
 import app.reseam.patch.after
 import app.reseam.patch.field
 import app.reseam.patch.klass
 import app.reseam.patch.method
+import app.reseam.patch.settings.gate
 
 private val modelController = klass("com.bandcamp.fanapp.model.ModelController")
 
@@ -45,9 +47,12 @@ private val writtenId = writeHidden.field { type(Type.Long) }
 
 // Only the listings: the map behind them also decides whether an album is owned.
 internal fun PatchRuntime.hideHiddenAlbums() {
-    collectionIds.after { returnValue(call(HiddenAlbums.visibleIds, result)) }
-    collectionItems.after { returnValue(call(HiddenAlbums.visibleItems, result)) }
-    // The hidden ids are kept in memory, so every write has to be noted.
+    gate(BandcampSettings.hideHiddenItems) {
+        collectionIds.after { returnValue(call(HiddenAlbums.visibleIds, result)) }
+        collectionItems.after { returnValue(call(HiddenAlbums.visibleItems, result)) }
+    }
+    // The hidden ids are kept in memory, so every write has to be noted. Outside the gate, because the setting
+    // can be turned on at any time and the ids must be current by then.
     storeCollectionItem.after { whenTrue(result) { call(HiddenAlbums.recordItem, param(1)) } }
     writeHidden.after {
         call(

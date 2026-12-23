@@ -1,13 +1,21 @@
 package app.bandcamp.patches
 
+import app.bandcamp.settings.BandcampSettings
+import app.bandcamp.settings.BandcampStrings
 import app.reseam.patch.invoke
 import app.reseam.patch.patch
+import app.reseam.patch.settings.section
 
 val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
     description(BandcampPatchStrings.bandcampFixesDescription)
     // The targets use obfuscated names, which only hold for this build.
     compatibleWith("com.bandcamp.android"("3.3.6", 220489))
     enabledByDefault(true)
+    settings(
+        bandcampSettingsHost,
+        section(BandcampStrings.sectionAppearance, BandcampSettings.darkMode),
+        section(BandcampStrings.sectionCollection, BandcampSettings.hideHiddenItems),
+    )
 
     execute {
         enlargeDefaultCrop()
@@ -22,6 +30,7 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         lookUpCollectionItemsByKey()
         lookUpSingleTracks()
         preloadCollection()
+        allowReadsDuringSync()
         stopFalseFollowBroadcasts()
         stopFalseArtistBroadcasts()
         readFollowStatesFromFollowers()

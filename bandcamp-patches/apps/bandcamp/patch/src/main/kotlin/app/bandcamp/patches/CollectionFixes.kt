@@ -1,5 +1,6 @@
 package app.bandcamp.patches
 
+import app.bandcamp.fixes.bindings.CollectionMap
 import app.bandcamp.fixes.bindings.DownloadsCount
 import app.bandcamp.fixes.bindings.Preload
 import app.bandcamp.fixes.bindings.TrackLookup
@@ -61,6 +62,14 @@ private val trackIsCached = method("trackIsCached") {
     name("Q1")
     params(Type.Long)
     returns(Type.Boolean)
+}
+
+private val fetchCollectionEntries = method("fetchCollectionEntries") {
+    inClass(klass(MODEL_CONTROLLER))
+    name("r0")
+    strings("fetchCollectionEntries query")
+    params("gb.f\$b", "java.util.List")
+    returns("Ljava/util/Map;")
 }
 
 private val appCreate = method("appCreate") {
@@ -140,4 +149,12 @@ internal fun PatchRuntime.lookUpSingleTracks() {
  */
 internal fun PatchRuntime.preloadCollection() {
     appCreate.after { call(Preload.start) }
+}
+
+/**
+ * The sync thread changes the cached collection while the main thread copies it to list it, which can crash. Every
+ * version of that cache comes from this method, so returning a concurrent map covers it without locking.
+ */
+internal fun PatchRuntime.allowReadsDuringSync() {
+    fetchCollectionEntries.after { returnValue(call(CollectionMap.threadSafe, result)) }
 }

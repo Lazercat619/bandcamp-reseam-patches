@@ -2,5 +2,4 @@
 name = "bandcamp-patches"
 author = "Lazercat619"
 description = "Fixes for the Bandcamp Android app"
-license = "AGPL-3.0-or-later"
 format_version = 1
