@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bandcamp_fixes">Bandcamp fixes</string>
-    <string name="bandcamp_fixes_description">Dark mode support, fix playlist thumbnail upload errors, faster loading of collection, wishlist and downloads, faster playlist editor performance, community message lists remember their scroll position, fewer errors when browsing other fans\' profiles, links to albums and tracks open in the app (on Android 12 and later, allow them in Android\'s settings for the app, under Open by default).</string>
+    <string name="bandcamp_fixes_description">Dark mode support, fix playlist thumbnail upload errors, faster loading of collection, wishlist and downloads, faster playlist editor performance, community message lists remember their scroll position, fewer errors when browsing other fans\' profiles, gapless playback of music you own, links to albums and tracks open in the app (on Android 12 and later, allow them in Android\'s settings for the app, under Open by default).</string>
 </resources>

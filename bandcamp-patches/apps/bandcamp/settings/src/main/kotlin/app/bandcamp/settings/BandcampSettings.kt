@@ -17,4 +17,9 @@ object BandcampSettings : SettingsGroup(BandcampStrings) {
         key = "bandcamp.open_links",
         takesEffect = TakesEffect.IMMEDIATELY,
     )
+    val gaplessPlayback by toggle(
+        default = true,
+        key = "bandcamp.gapless_playback",
+        takesEffect = TakesEffect.IMMEDIATELY,
+    )
 }

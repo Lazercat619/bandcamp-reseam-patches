@@ -20,6 +20,8 @@ Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, not 
 - A failed image upload shows the real reason instead of "Couldn't process this image".
 - Reordering tracks does less work.
 
+**Gapless playback** of music you own, in albums and playlists: the next track is loaded ahead, so it starts without a pause. There can still be a short pause after you change the queue or turn on shuffle. Music you don't own plays as before.
+
 **Messages and collection**
 
 - Message lists keep their place when you go back, instead of jumping to the top. They no longer refresh when you return to them: pull down to refresh.
@@ -38,7 +40,7 @@ Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, not 
 
 **Dark mode** that follows your phone's dark theme. Needs Android 10 or newer.
 
-**Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode, hidden items and opening album, track and playlist links in the app. All are on by default.
+**Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode, hidden items, opening album, track and playlist links in the app, and gapless playback. All are on by default.
 
 Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The sync crash fix has only been tried on the Pixel 7.
 
