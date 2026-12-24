@@ -42,7 +42,7 @@ Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, not 
 
 **Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode, hidden items, opening album, track and playlist links in the app, and gapless playback. All are on by default.
 
-Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The sync crash fix has only been tried on the Pixel 7.
+Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. 
 
 ## Patches
 
@@ -56,33 +56,17 @@ Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The sync cras
 
 <!-- patches:end -->
 
-## Install
+## Installation
 
 > [!WARNING]
-> A patched app is signed with a different key, so you have to uninstall the official Bandcamp app first. That removes your downloads and logs you out. Save any playlist edits before you start.
+> A patched app is signed with a different key, so you have to uninstall the official Bandcamp app first. That removes your downloads and logs you out.
 
-1. Get Bandcamp 3.3.6 (220489) as an APK.
-2. Open [Add to Reseam](https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2FLazercat619%2Fbandcamp-reseam-patches) on your phone. Reseam Manager shows the signing key before it adds the patches. It should be:
-
-   ```text
-   b34f54c8b030d25fcc4eb39944e6540f106b8e3d826a3244a976f44ed179b958
-   ```
-
-3. Patch the APK with "Bandcamp fixes" enabled, uninstall the official app, and install the patched one.
-
-The Play Store can't update a patched app. Google sign-in may not work; it has not been tested. The patch changes the app's manifest, so Reseam leaves it out of mount builds for rooted phones.
-
-### With the command line
-
-Download the `.reseam` file from [Releases](https://github.com/Lazercat619/bandcamp-reseam-patches/releases), then:
-
-```shell
-reseam patch bandcamp.apk \
-  --bundle bandcamp-patches.reseam \
-  --trust b34f54c8b030d25fcc4eb39944e6540f106b8e3d826a3244a976f44ed179b958 \
-  --enable "Bandcamp fixes" \
-  --output bandcamp-patched.apk
-```
+1. Uninstall the official Bandcamp app.
+2. Install Reseam Manager on your Android phone: https://reseam.app/download/
+3. In Reseam Manager, click the gear icon in the lower left corner, then on "Patch sources", then on "Add patch source".
+4. Add this link as a patch source: "https://github.com/Lazercat619/bandcamp-reseam-patches"
+5. In the Reseam manager home screen, scroll down and select Bandcamp, click on "Patch" button to install the patched version.
+6. In the "Open links in Bandcamp?" prompt, click "Open settings" then on "Add link" and click the two checkboxes that appear.
 
 ## Build
 
