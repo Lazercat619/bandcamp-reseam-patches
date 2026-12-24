@@ -33,6 +33,7 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         preloadCollection()
         allowReadsDuringSync()
         redrawBlankDownloads()
+        repairBlankPages()
         stopFalseFollowBroadcasts()
         stopFalseArtistBroadcasts()
         readFollowStatesFromFollowers()

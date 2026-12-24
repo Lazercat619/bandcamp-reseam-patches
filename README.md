@@ -31,6 +31,7 @@ Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, not 
 
 - Fan profiles no longer send a flood of repeated requests.
 - The back arrow, links in the app and the Search tab work reliably.
+- Pages that come up blank after starting the app, such as Home, are drawn again.
 
 **Links** to albums and tracks on `bandcamp.com` open in the app instead of the browser. A track from an album you own opens your copy of the album. On Android 12 or newer, allow them first: in Android's settings, open Apps > Bandcamp > Open by default > Add link and tick `*.bandcamp.com`. Check it again after each update, which can turn it off.
 
