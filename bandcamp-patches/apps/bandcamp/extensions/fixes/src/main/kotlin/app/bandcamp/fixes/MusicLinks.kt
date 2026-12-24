@@ -44,13 +44,21 @@ private class Tralbum(val key: String, val bandId: Long) {
 
 /**
  * Opens a link to an album or track page inside the app. The link names the item and the app needs its number
- * and the artist's, which are only on the page, so the page is loaded first. Returns false for every other intent.
+ * and the artist's, which are only on the page, so the page is loaded first. Returns false for what the app should
+ * handle itself.
  */
 @Export
 fun openMusicLink(context: Context?, intent: Intent?): Boolean {
     try {
         if (context == null || intent?.action != Intent.ACTION_VIEW) return false
         val link = intent.data ?: return false
+        // The app opens playlist links by itself. Allowing the artists' addresses in Android's settings also allows
+        // those, so they have to follow the switch too.
+        if (isPlaylistLink(link)) {
+            if (BandcampSettings.openLinks.value) return false
+            openInBrowser(context, link)
+            return true
+        }
         if (!isMusicLink(link)) return false
         // Android still sends links here when the user turned this off. The app's own download links come here too,
         // and only the web page can handle them.
@@ -70,6 +78,12 @@ fun openMusicLink(context: Context?, intent: Intent?): Boolean {
         logLinkFailure("Opening a music link", failure)
         return false
     }
+}
+
+private fun isPlaylistLink(link: Uri): Boolean {
+    if (link.scheme?.lowercase() != "https" || !link.host.equals("bandcamp.com", ignoreCase = true)) return false
+    val parts = link.encodedPath?.split('/') ?: return false
+    return parts.size >= 4 && parts[1].isNotEmpty() && parts[2] == "playlist" && parts[3].isNotEmpty()
 }
 
 private fun isMusicLink(link: Uri): Boolean {

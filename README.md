@@ -36,7 +36,7 @@ Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, not 
 
 **Dark mode** that follows your phone's dark theme. Needs Android 10 or newer.
 
-**Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode, hidden items and opening links in the app. All are on by default.
+**Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode, hidden items and opening album, track and playlist links in the app. All are on by default.
 
 Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The sync crash fix has only been tried on the Pixel 7.
 
