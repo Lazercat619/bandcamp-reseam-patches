@@ -32,11 +32,13 @@ Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, not 
 - Fan profiles no longer send a flood of repeated requests.
 - The back arrow, links in the app and the Search tab work reliably.
 
+**Links** to albums and tracks on `bandcamp.com` open in the app instead of the browser. A track from an album you own opens your copy of the album. On Android 12 or newer, allow them first: in Android's settings, open Apps > Bandcamp > Open by default > Add link and tick `*.bandcamp.com`. Check it again after each update, which can turn it off.
+
 **Dark mode** that follows your phone's dark theme. Needs Android 10 or newer.
 
-**Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode and hidden items. Both are on by default.
+**Settings:** "Patch settings", below "Bandcamp app help" in the app's settings, has switches for dark mode, hidden items and opening links in the app. All are on by default.
 
-Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The settings page and the sync crash fix have only been tried on the Pixel 7.
+Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The sync crash fix has only been tried on the Pixel 7.
 
 ## Patches
 
@@ -64,7 +66,7 @@ Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The settings 
 
 3. Patch the APK with "Bandcamp fixes" enabled, uninstall the official app, and install the patched one.
 
-The Play Store can't update a patched app. Google sign-in and opening Bandcamp links in the app may not work; neither has been tested.
+The Play Store can't update a patched app. Google sign-in may not work; it has not been tested. The patch changes the app's manifest, so Reseam leaves it out of mount builds for rooted phones.
 
 ### With the command line
 

@@ -15,6 +15,7 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         bandcampSettingsHost,
         section(BandcampStrings.sectionAppearance, BandcampSettings.darkMode),
         section(BandcampStrings.sectionCollection, BandcampSettings.hideHiddenItems),
+        section(BandcampStrings.sectionLinks, BandcampSettings.openLinks),
     )
 
     execute {
@@ -41,5 +42,6 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         addDarkMode()
         darkenPlaylistStatusIcons()
         saveNotificationSettings()
+        openMusicLinks()
     }
 }

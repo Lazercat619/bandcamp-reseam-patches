@@ -11,6 +11,10 @@ public class ModelController {
         throw new UnsupportedOperationException();
     }
 
+    public boolean L1(String tralbumKey) {
+        throw new UnsupportedOperationException();
+    }
+
     public ia.b N0() {
         throw new UnsupportedOperationException();
     }

@@ -12,4 +12,9 @@ object BandcampSettings : SettingsGroup(BandcampStrings) {
         key = "bandcamp.hide_hidden_items",
         takesEffect = TakesEffect.IMMEDIATELY,
     )
+    val openLinks by toggle(
+        default = true,
+        key = "bandcamp.open_links",
+        takesEffect = TakesEffect.IMMEDIATELY,
+    )
 }

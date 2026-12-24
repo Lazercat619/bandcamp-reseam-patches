@@ -58,6 +58,12 @@ internal fun showSettingsPage(activity: Activity) {
                 ),
             ),
         )
+        addView(ui.sectionLabel(BandcampStrings.sectionLinks))
+        addView(
+            ui.itemGroup().add(
+                toggleRow(ui, BandcampStrings.openLinks, BandcampStrings.openLinksSummary, BandcampSettings.openLinks),
+            ),
+        )
     }
     val page = LinearLayout(ui.context).apply {
         orientation = LinearLayout.VERTICAL

@@ -2,10 +2,13 @@
 <resources>
     <string name="section_appearance">Appearance</string>
     <string name="section_collection">Collection</string>
+    <string name="section_links">Links</string>
     <string name="dark_mode">Dark mode</string>
     <string name="dark_mode_summary">Bandcamp app uses your phone\'s dark theme</string>
     <string name="hide_hidden_items">Don\'t show hidden items</string>
     <string name="hide_hidden_items_summary">Don\'t show hidden tracks or albums in your collection screen</string>
+    <string name="open_links">Open album/track links in this app</string>
+    <string name="open_links_summary">Open links to albums and tracks here instead of in your browser. Android also has to allow it, under Open by default in its settings for this app</string>
     <string name="page_title">Patch settings</string>
     <string name="restart_title">Restart to apply changes?</string>
     <string name="restart_later">Later</string>
