@@ -39,6 +39,7 @@ val bandcampFixes = patch(BandcampPatchStrings.bandcampFixes) {
         readFollowStatesFromFollowers()
         skipForeignToolbar()
         keepProfileBackArrow()
+        explainEmptyProfiles()
         keepMainScreen()
         addDarkMode()
         darkenPlaylistStatusIcons()

@@ -9,6 +9,7 @@
     <string name="hide_hidden_items_summary">Don\'t show hidden tracks or albums in your collection screen</string>
     <string name="open_links">Open album/track links in this app</string>
     <string name="open_links_summary">Open links to albums, tracks and playlists here instead of in your browser. Android also has to allow it, under Open by default in its settings for this app</string>
+    <string name="empty_profile">No public collection or wishlist</string>
     <string name="page_title">Patch settings</string>
     <string name="restart_title">Restart to apply changes?</string>
     <string name="restart_later">Later</string>
