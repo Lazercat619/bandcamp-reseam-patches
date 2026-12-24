@@ -52,7 +52,7 @@ Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17. The sync cras
 
 | Patch | What it does |
 |---|---|
-| Bandcamp fixes | Dark mode support, fix playlist thumbnail upload errors, faster loading of collection, wishlist and downloads, faster playlist editor performance, community message lists remember their scroll position, fewer errors when browsing other fans' profiles, links to albums and tracks open in the app (on Android 12 and later, allow them in Android's settings for the app, under Open by default). |
+| Bandcamp fixes | Dark mode support, fix playlist thumbnail upload errors, faster loading of collection, wishlist and downloads, faster playlist editor performance, community message lists remember their scroll position, fewer errors when browsing other fans' profiles, gapless playback of music you own, links to albums and tracks open in the app (on Android 12 and later, allow them in Android's settings for the app, under Open by default). |
 
 <!-- patches:end -->
 
