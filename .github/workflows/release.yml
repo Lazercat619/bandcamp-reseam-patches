@@ -23,7 +23,49 @@ env:
   BUNDLE: bandcamp-patches/build/reseam/bandcamp-patches.reseam
 
 jobs:
+  # On its own, so the plugins of this build never see the signing key or a token that can write.
+  morphe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+        with:
+          # The signing job could restore a cache written here.
+          cache-disabled: true
+
+      - name: Build the Morphe bundle
+        run: |
+          version=()
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version=("-Pversion=${GITHUB_REF_NAME#v}"); fi
+          cd morphe
+          ./gradlew :patches:buildAndroid "${version[@]}" --no-daemon
+
+      - name: Check the bundle
+        run: |
+          jar tf morphe/patches/build/libs/patches-*.mpp > "$RUNNER_TEMP/files.txt"
+          # Morphe Manager only loads bundles that contain Android code.
+          grep -qx classes.dex "$RUNNER_TEMP/files.txt"
+          grep -qx extensions/fixes.mpe "$RUNNER_TEMP/files.txt"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: morphe-bundle
+          path: morphe/patches/build/libs/patches-*.mpp
+          if-no-files-found: error
+
   release:
+    needs: morphe
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -86,14 +128,45 @@ jobs:
           RELEASE_TOKEN: ${{ github.token }}
         run: engine/reseam release patches "$BUNDLE" --tag "$GITHUB_REF_NAME"
 
-      - name: Update the patch list in the README
+      - name: Download the Morphe bundle
+        if: github.ref_type == 'tag'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: morphe-bundle
+          path: ${{ runner.temp }}/morphe
+
+      # In the same release: one of its own could become the latest, where Reseam Manager looks for patches.json.
+      - name: Add the Morphe bundle to the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/morphe/patches-$version.mpp" --clobber
+          gh release view "$GITHUB_REF_NAME" --json body --jq .body > "$RUNNER_TEMP/notes.md"
+          jq -n --arg version "$version" --rawfile notes "$RUNNER_TEMP/notes.md" \
+            --arg created "$(date -u +%Y-%m-%dT%H:%M:%S)" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/patches-$version.mpp" \
+            '{created_at: $created, description: $notes, download_url: $url, version: $version}' \
+            > "$RUNNER_TEMP/patches-bundle.json"
+
+      # Morphe Manager reads patches-bundle.json from main. Pre-releases, such as v1.0.0-beta.1, stay out of it.
+      - name: Update the patch list in the README and the Morphe index
         if: github.ref_type == 'tag'
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git checkout "$BRANCH"
           node .github/scripts/patch-list.mjs "$RUNNER_TEMP/patch-list.json" README.md
-          git diff --quiet README.md && exit 0
+          git add README.md
+          case "$GITHUB_REF_NAME" in
+            *-*) ;;
+            *)
+              cp "$RUNNER_TEMP/patches-bundle.json" patches-bundle.json
+              git add patches-bundle.json
+              ;;
+          esac
+          git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "docs: update the patch list for $GITHUB_REF_NAME" README.md
+            commit -m "docs: update the patch list for $GITHUB_REF_NAME"
           git push origin "$BRANCH"
