@@ -23,7 +23,7 @@ env:
   BUNDLE: bandcamp-patches/build/reseam/bandcamp-patches.reseam
 
 jobs:
-  # On its own, so the plugins of this build never see the signing key or a token that can write.
+  # On its own, so the plugins of this build never see the Reseam signing key or a token that can write.
   morphe:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -44,8 +44,14 @@ jobs:
           # The signing job could restore a cache written here.
           cache-disabled: true
 
-      - name: Build the Morphe bundle
+      - name: Build and sign the Morphe bundle
+        env:
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
         run: |
+          if [ -z "$MORPHE_SIGNING_KEY" ]; then
+            echo "::error::Add the repository secret MORPHE_SIGNING_KEY first, see README.md"
+            exit 1
+          fi
           version=()
           if [ "$GITHUB_REF_TYPE" = tag ]; then version=("-Pversion=${GITHUB_REF_NAME#v}"); fi
           cd morphe
@@ -57,6 +63,11 @@ jobs:
           # Morphe Manager only loads bundles that contain Android code.
           grep -qx classes.dex "$RUNNER_TEMP/files.txt"
           grep -qx extensions/fixes.mpe "$RUNNER_TEMP/files.txt"
+          # The signature is the archive's comment: a marker, the public key and the signature itself.
+          if ! tail -c 200 morphe/patches/build/libs/patches-*.mpp | grep -aqF "MorpheSig1 $(cat morphe/morphe-signing.pub) "; then
+            echo "::error::The bundle is not signed with the key in morphe/morphe-signing.pub"
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -145,9 +156,10 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/morphe/patches-$version.mpp" --clobber
           gh release view "$GITHUB_REF_NAME" --json body --jq .body > "$RUNNER_TEMP/notes.md"
           jq -n --arg version "$version" --rawfile notes "$RUNNER_TEMP/notes.md" \
+            --arg key "$(cat morphe/morphe-signing.pub)" \
             --arg created "$(date -u +%Y-%m-%dT%H:%M:%S)" \
             --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/patches-$version.mpp" \
-            '{created_at: $created, description: $notes, download_url: $url, version: $version}' \
+            '{created_at: $created, description: $notes, download_url: $url, public_key: $key, version: $version}' \
             > "$RUNNER_TEMP/patches-bundle.json"
 
       # Morphe Manager reads patches-bundle.json from main. Pre-releases, such as v1.0.0-beta.1, stay out of it.

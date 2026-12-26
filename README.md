@@ -81,6 +81,7 @@ The bundle is written to `bandcamp-patches/build/reseam/`. Comments in the [patc
 For maintainers. The [release workflow](.github/workflows/release.yml) builds, signs and publishes a release for every `v*` tag.
 
 1. Once: add the signing key, encoded with `base64 -w0`, as the repository secret `BUNDLE_SIGNING_KEY_B64`.
+   Add the key for the Morphe bundle, `morphe-signing.key` from `./gradlew :patches:generateSigningKey` in `morphe/`, as `MORPHE_SIGNING_KEY`. Its public half is `morphe/morphe-signing.pub`.
 2. To test the setup, run the workflow by hand from the Actions tab. It builds and signs without publishing.
 3. Push a tag on `main`: `git tag v0.1.0 && git push origin v0.1.0`.
 
