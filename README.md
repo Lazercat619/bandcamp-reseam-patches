@@ -1,8 +1,9 @@
-# Bandcamp patches for Reseam
+# Bandcamp patches for Reseam and Morphe
 
 [![Add to Reseam](.github/assets/add-to-reseam.svg)](https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2FLazercat619%2Fbandcamp-reseam-patches)
+[![Add to Morphe](.github/assets/add-to-morphe.svg)](https://morphe.software/add-source?github=Lazercat619/bandcamp-reseam-patches)
 
-Bug fixes and UI improvements for the Bandcamp Android app, as a patch for [Reseam](https://reseam.app).
+Bug fixes and UI improvements for the Bandcamp Android app, as a patch for [Reseam](https://reseam.app) and [Morphe](https://morphe.software). Both have the same fixes, so you only need one of them.
 
 Works with **Bandcamp 3.3.6 (220489)** only. This is an unofficial project, so its not affiliated with or endorsed by Bandcamp.
 
@@ -58,12 +59,22 @@ Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17.
 > [!WARNING]
 > A patched app is signed with a different key, so you have to uninstall the official Bandcamp app first. That removes your downloads and logs you out.
 
+### With Reseam
+
 1. Uninstall the official Bandcamp app.
 2. Install Reseam Manager on your Android phone: https://reseam.app/download/
 3. In Reseam Manager, click the gear icon in the lower left corner, then on "Patch sources", then on "Add patch source".
 4. Add this link as a patch source: "https://github.com/Lazercat619/bandcamp-reseam-patches"
 5. In the Reseam manager home screen, scroll down and select Bandcamp, click on "Patch" button to install the patched version.
 6. In the "Open links in Bandcamp?" prompt, click "Open settings" then on "Add link" and click the two checkboxes that appear.
+
+### With Morphe
+
+1. Uninstall the official Bandcamp app, or a version patched with Reseam.
+2. Install Morphe Manager on your Android phone: https://github.com/MorpheApp/morphe-manager/releases/latest
+3. In Morphe Manager, open "Patch sources" and add this link: "https://github.com/Lazercat619/bandcamp-reseam-patches"
+4. Select Bandcamp, choose the original Bandcamp 3.3.6 APK when asked for one, then patch and install it.
+5. To open Bandcamp links in the app (Android 12 or newer), go to "Patch settings" in the app's settings and tap "Allow links in Android settings". Then tap "Add link" and tick the links.
 
 ## Build
 
@@ -75,6 +86,8 @@ cd bandcamp-patches
 ```
 
 The bundle is written to `bandcamp-patches/build/reseam/`. Comments in the [patch sources](bandcamp-patches/apps/bandcamp/patch/src/main/kotlin/app/bandcamp/patches) explain each fix.
+
+The Morphe version is in `morphe/`. Build it there with `./gradlew :patches:buildAndroid`, which writes to `morphe/patches/build/libs/`.
 
 ## Release
 
