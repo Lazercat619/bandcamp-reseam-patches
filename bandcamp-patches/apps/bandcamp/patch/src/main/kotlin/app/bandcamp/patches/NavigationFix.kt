@@ -1,5 +1,6 @@
 package app.bandcamp.patches
 
+import app.bandcamp.fixes.bindings.NowPlayingPanel
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.Type
 import app.reseam.patch.before
@@ -23,11 +24,13 @@ private val resumeActivity = method("resumeActivity") {
 /**
  * The app opens links through the main screen it created last and forgets it when that one closes. After login there
  * are two, so closing the newer one leaves the older one on screen with every link doing nothing.
+ * The now playing cover likewise works only the panel created last, so each screen registers its own again.
  */
 internal fun PatchRuntime.keepMainScreen() {
     resumeActivity.before {
         whenInstanceOf(param(0), ROOT_ACTIVITY) {
             thisObject.set(currentMainScreen, param(0).cast(ROOT_ACTIVITY))
+            call(NowPlayingPanel.register, param(0).cast(ROOT_ACTIVITY))
         }
     }
 }

@@ -23,7 +23,7 @@ fun watch(activity: Activity) {
     }
 }
 
-private fun viewId(activity: Activity, name: String) =
+internal fun viewId(activity: Activity, name: String) =
     activity.resources.getIdentifier(name, "id", activity.packageName)
 
 /**
