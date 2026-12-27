@@ -34,3 +34,11 @@ internal fun PatchRuntime.keepMainScreen() {
         }
     }
 }
+
+/** Gmail opens each link in a new copy of the main screen. With this every link goes to the open one. */
+internal fun PatchRuntime.useOneMainScreen() {
+    manifest.edit {
+        val activity = findByTag("activity").single { it["android:name"] == ROOT_ACTIVITY }
+        activity["android:launchMode"] = "singleTask"
+    }
+}

@@ -47,6 +47,7 @@ val bandcampFixes = patch(
         keepProfileBackArrow()
         explainEmptyProfiles()
         keepMainScreen()
+        useOneMainScreen()
         addDarkMode()
         darkenPlaylistStatusIcons()
         saveNotificationSettings()

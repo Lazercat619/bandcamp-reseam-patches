@@ -1,6 +1,7 @@
 package app.bandcamp.patches
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.resourceXml
 
 private const val ROOT_ACTIVITY = "Lcom/bandcamp/android/root/RootActivity;"
 
@@ -31,4 +32,14 @@ internal fun keepMainScreen() {
             nop
         """,
     )
+}
+
+/** Gmail opens each link in a new copy of the main screen. With this every link goes to the open one. */
+internal fun useOneMainScreen() {
+    resourceXml("AndroidManifest.xml").use { manifest ->
+        // The manifest names the class with dots, unlike ROOT_ACTIVITY.
+        manifest.elements("activity")
+            .single { it.attribute("android:name") == "com.bandcamp.android.root.RootActivity" }
+            .setAttribute("android:launchMode", "singleTask")
+    }
 }
