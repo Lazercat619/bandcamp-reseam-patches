@@ -1,5 +1,6 @@
 package app.bandcamp.patches
 
+import app.bandcamp.fixes.bindings.ListBackground
 import app.bandcamp.settings.BandcampSettings
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.Type
@@ -37,6 +38,14 @@ private val setFeedTabIndicator = method("setFeedTabIndicator") {
     }
 }
 
+// Paints texture_bg behind a list's rows.
+private val drawScrollingBackground = method("drawScrollingBackground") {
+    inClass(klass("com.bandcamp.android.widget.ScrollingBackgroundRecyclerView"))
+    name("dispatchDraw")
+    params("android.graphics.Canvas")
+    returns(Type.Void)
+}
+
 /** Android's automatic dark mode leaves bitmaps and stroke-only vectors alone, so those need dark copies. */
 internal fun PatchRuntime.addDarkMode() {
     resources.style("AppTheme") { this["android:forceDarkAllowed"] = "true" }
@@ -51,6 +60,7 @@ internal fun PatchRuntime.addDarkMode() {
     lightenDarkIcons()
     recolorTabUnderlines()
     followSystemOnlyWhenEnabled()
+    keepListTextureDark()
 }
 
 /**
@@ -61,6 +71,11 @@ private fun PatchRuntime.followSystemOnlyWhenEnabled() {
     defaultNightMode.before {
         whenEnabled(BandcampSettings.darkMode) {} otherwise { returnValue(int(MODE_NIGHT_NO)) }
     }
+}
+
+/** A list still loading would otherwise flash white. */
+private fun PatchRuntime.keepListTextureDark() {
+    drawScrollingBackground.before { call(ListBackground.keepTextureDark, thisObject) }
 }
 
 /**

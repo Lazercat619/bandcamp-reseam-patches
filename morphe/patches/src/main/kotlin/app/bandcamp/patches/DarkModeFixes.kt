@@ -37,6 +37,14 @@ private object SetFeedTabIndicatorFingerprint : Fingerprint(
     filters = listOf(methodCall(definingClass = TAB_LAYOUT, name = "setSelectedTabIndicatorColor")),
 )
 
+// Paints texture_bg behind a list's rows.
+private object DrawScrollingBackgroundFingerprint : Fingerprint(
+    definingClass = "Lcom/bandcamp/android/widget/ScrollingBackgroundRecyclerView;",
+    name = "dispatchDraw",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    returnType = "V",
+)
+
 /** Android's automatic dark mode leaves bitmaps and stroke-only vectors alone, so those need dark copies. */
 internal fun addDarkMode() {
     editStyle("AppTheme") { style ->
@@ -57,6 +65,7 @@ internal fun addDarkMode() {
     lightenDarkIcons()
     recolorTabUnderlines()
     followSystemOnlyWhenEnabled()
+    keepListTextureDark()
 }
 
 private fun newFile(path: String) = resourceFile(path, false).apply { parentFile.mkdirs() }
@@ -90,6 +99,13 @@ private fun followSystemOnlyWhenEnabled() {
             :app
             nop
         """,
+    )
+}
+
+/** A list still loading would otherwise flash white. */
+private fun keepListTextureDark() {
+    DrawScrollingBackgroundFingerprint.method.before(
+        "invoke-static { p0 }, $FIXES/ListBackground;->keepTextureDark(Landroid/view/ViewGroup;)V",
     )
 }
 
