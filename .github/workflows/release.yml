@@ -16,8 +16,8 @@ concurrency:
 
 env:
   # Update both together with the plugin version in bandcamp-patches/settings.gradle.kts.
-  RESEAM_VERSION: 1.6.2
-  RESEAM_SHA256: e6ae43044d3f2796b6fb883629168fc951bf371d93b26ce4c700a66068406f2c
+  RESEAM_VERSION: 1.8.2
+  RESEAM_SHA256: f11230ec49f3e4d55738fde17dcd6e4ecff513649755c52bec2ebb360b21e5f5
   # The key users trust. Releases signed with any other key are refused.
   BUNDLE_PUBLIC_KEY: b34f54c8b030d25fcc4eb39944e6540f106b8e3d826a3244a976f44ed179b958
   BUNDLE: bandcamp-patches/build/reseam/bandcamp-patches.reseam

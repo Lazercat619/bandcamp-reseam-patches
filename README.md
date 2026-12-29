@@ -78,7 +78,7 @@ Tested on a Pixel 3 with Android 12 and a Pixel 7 with Android 17.
 
 ## Build
 
-You need JDK 17, the Android SDK (`ANDROID_HOME`), the `reseam` CLI 1.6.2 (on `PATH` or in `RESEAM_BIN`) and your own signing key from `reseam bundle keygen`.
+You need JDK 17, the Android SDK (`ANDROID_HOME`), the `reseam` CLI 1.8.2 (on `PATH` or in `RESEAM_BIN`) and your own signing key from `reseam bundle keygen`.
 
 ```shell
 cd bandcamp-patches
