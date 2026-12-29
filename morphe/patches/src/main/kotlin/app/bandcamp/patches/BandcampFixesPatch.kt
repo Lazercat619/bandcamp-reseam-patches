@@ -30,6 +30,7 @@ val bandcampFixes = patch(
         enlargeSmallCovers()
         keepInboxPosition()
         keepArtistMessagesPosition()
+        swipeBetweenMessages()
         lightenPlaylistEditing()
         hideHiddenAlbums()
         recountEmptyCollection()
